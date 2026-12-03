@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pau · UGC Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat+Brush&family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;700&display=swap">
+<style>
+/*
+VOICE: la amiga creativa que te manda su portafolio — cálido, coqueto, cero corporativo.
+IDEA: un scrapbook de láminas 16:9 como presentación de Canva: tickets, polaroids, cinta y teléfonos con los videos.
+PICTURE: cada lámina es un collage; los teléfonos con los videos UGC son el protagonista.
+COLOUR and TYPE: tinta, vino cereza, rosa mochi, matcha latte y crema; Bagel Fat One + Caveat Brush + Courier Prime en tickets + DM Sans.
+LAYOUT: láminas apiladas con menú arriba; en celular cada lámina se vuelve una columna.
+*/
+:root{color-scheme:light dark;--rosa:#fbcdeb;--rosa2:#f5b4dc;--vino:#5e0f2f;--latte:#dde8a6;--cere:#5f7029;--crema:#faf4e8;--crema2:#f1e7d6;--tinta:#26101b;
+--bg:light-dark(#efe4d3,#1a0b12);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tinta);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,14px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);scrollbar-width:none}
+nav a{flex:none;font:700 14px "DM Sans";color:var(--vino);background:var(--rosa);padding:10px 16px;border-radius:999px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav a:first-child{font-family:"Bagel Fat One";font-weight:400;background:var(--vino);color:var(--rosa)}
+nav a:focus-visible,.phone:focus-visible{outline:3px solid var(--cere);outline-offset:3px}
+main{display:grid;gap:clamp(20px,3vw,40px);padding:clamp(16px,3vw,40px) max(4vw,14px) 80px;max-width:1280px;margin:auto}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+.slide{position:relative;aspect-ratio:16/9;overflow:hidden;box-shadow:0 18px 40px -18px #0008;display:grid;container-type:inline-size}
+.slide::after{content:"";position:absolute;inset:0;background:var(--grain);pointer-events:none;mix-blend-mode:multiply}
+.u{font-size:clamp(9px,1.25cqw,16px)}
+/* recursos */
+.dots{background:var(--rosa) radial-gradient(circle,var(--vino) 0 2.6px,transparent 3.2px) 0 0/44px 44px}
+.dots.g{background-color:var(--latte)}
+.stripes{background:repeating-linear-gradient(90deg,var(--rosa) 0 34px,var(--rosa2) 34px 68px)}
+.lace{position:absolute;left:0;right:0;bottom:0;height:22px;background:radial-gradient(circle at 50% 0,transparent 7px,var(--crema) 7.5px) 0 0/22px 22px;opacity:.9;z-index:2}
+.lace::before{content:"";position:absolute;inset:6px 0 auto;height:4px;background:radial-gradient(circle,var(--crema2) 0 2px,transparent 2.5px) 0 0/11px 4px}
+.script{font-family:"Caveat Brush",cursive;font-weight:400;line-height:.95;transform:rotate(-4deg);margin:0}
+.bagel{font-family:"Bagel Fat One",sans-serif;font-weight:400;line-height:1.1;margin:0}
+.ticket{position:relative;background:var(--crema);color:var(--tinta);font:400 .92em/1.45 "Courier Prime",monospace;text-transform:uppercase;padding:1.8em 1.5em;--z:radial-gradient(circle at 50% 0,transparent 5px,#000 5.5px) 0 0/12px 100% repeat-x;-webkit-mask:linear-gradient(#000,#000) 0 10px/100% calc(100% - 20px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) top/12px 10px repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 10px repeat-x;mask:linear-gradient(#000,#000) 0 10px/100% calc(100% - 20px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) top/12px 10px repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 10px repeat-x}
+.ticket h3{font:700 1.35em "Courier Prime";margin:0 0 .5em;letter-spacing:.04em}
+.ticket dl{margin:0;display:grid;gap:.75em}.ticket dt{font-weight:700;color:var(--vino)}.ticket dd{margin:0}
+.ticket .hr,.ticket dl>div+div{border-top:1.5px dotted #26101b80;padding-top:.7em}
+.ticket ol{list-style:none;margin:0;padding:0;display:grid;gap:.45em}.ticket ol span{color:var(--vino);font-weight:700}
+.polaroid{position:absolute;background:#fffdf8;padding:.7em .7em 2.4em;box-shadow:0 10px 24px -8px #0007}
+.ph{width:100%;height:100%;background:repeating-linear-gradient(135deg,var(--rosa) 0 12px,var(--rosa2) 12px 24px);display:grid;place-items:center;color:var(--vino);font-family:"Caveat Brush";font-size:1.4em;text-align:center}
+.ph img{width:100%;height:100%;object-fit:cover}
+.tape{position:absolute;width:5.5em;height:1.6em;background:#f5b4dccc;z-index:3;box-shadow:0 1px 2px #0002}
+.tape.v{background:#dde8a6d9}
+.pill{display:inline-block;font:700 .8em "DM Sans";letter-spacing:.02em;padding:.35em .9em;border-radius:999px;background:var(--vino);color:var(--rosa)}
+.spark{position:absolute;width:3.4em;fill:var(--latte)}
+.seal{position:absolute;width:9em;aspect-ratio:1;animation:spin 26s linear infinite;z-index:4}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.seal{animation:none}html{scroll-behavior:auto}}
+/* teléfonos */
+.phones{display:flex;gap:4%;justify-content:center;align-items:center;height:100%;padding:6% 5%}
+.phone{position:relative;flex:0 1 30%;aspect-ratio:9/17.5;background:var(--crema);border-radius:1.6em;padding:.55em;box-shadow:0 14px 30px -10px #0008;cursor:pointer;border:0;font:inherit}
+.phones .phone:nth-child(2){transform:translateY(5%) rotate(2deg)}.phones .phone:nth-child(1){transform:rotate(-2deg)}
+.phone::before{content:"";position:absolute;top:.95em;left:50%;translate:-50%;width:22%;height:.32em;border-radius:9px;background:var(--tinta);z-index:3;opacity:.75}
+.screen{width:100%;height:100%;border-radius:1.15em;overflow:hidden;position:relative;background:var(--tinta)}
+.screen video{width:100%;height:100%;object-fit:cover;display:block}
+.screen .ph{background:repeating-linear-gradient(135deg,var(--latte) 0 12px,#e8f0bd 12px 24px);color:var(--cere);padding:1em}
+.play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:3.2em;aspect-ratio:1;border-radius:50%;background:#26101bb0;display:grid;place-items:center;z-index:2;transition:opacity .2s}
+.play::after{content:"";border-left:1em solid var(--crema);border-block:.62em solid transparent;margin-left:.25em}
+.phone.on .play{opacity:0}
+.fmt{position:absolute;left:50%;bottom:-.9em;translate:-50%;white-space:nowrap;z-index:4;font-size:.85em}
+.stat{position:absolute;top:1.4em;left:50%;translate:-50%;z-index:3;white-space:nowrap;font:400 .95em "Bagel Fat One";color:var(--vino);background:var(--rosa);padding:.2em .7em;border-radius:999px;border:2px solid var(--vino);box-shadow:0 0 0 3px var(--crema);rotate:-4deg}
+.phone.hero .stat::after{content:"mi mejor video";display:block;font:400 .8em "Caveat Brush";text-align:center}
+.ticket .res dt{color:var(--cere)}.ticket .res dd{font-weight:700}
+.fcap{position:absolute;left:0;right:0;bottom:-2.6em;text-align:center;font:400 1.15em "Caveat Brush";color:var(--vino);white-space:nowrap}
+.phone.hero{all:unset;display:block;width:100%;height:100%;cursor:pointer;position:relative}
+.phone.hero .screen{border-radius:0}.phone.hero::before{display:none}
+.phones.many{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:5% 5% 4.2em;align-items:center}.phones.many::-webkit-scrollbar{display:none}
+.phones.many .phone{flex:0 0 30%;scroll-snap-align:center;transform:none}
+.phones.many .phone:nth-child(even){transform:rotate(1.5deg)}.phones.many .phone:nth-child(odd){transform:rotate(-1.5deg)}
+.arrows{position:absolute;right:4%;bottom:4%;display:flex;gap:8px;z-index:5}
+.ar{width:44px;height:44px;border-radius:50%;border:0;background:var(--vino);color:var(--rosa);font:700 26px/1 "DM Sans";cursor:pointer}
+.ar:focus-visible{outline:3px solid var(--cere);outline-offset:3px}
+/* lámina 1 */
+.s1{place-items:center}
+.card{position:relative;width:76%;aspect-ratio:1.7;background:var(--crema);border-radius:2.2em;box-shadow:0 20px 40px -14px #5e0f2f99;display:grid;grid-template-columns:40% 1fr;gap:5%;padding:5% 5.5%;rotate:-1.2deg;z-index:2}
+.card .foto{position:relative;border:1px solid #26101b33;padding:4%;display:grid;grid-template-rows:1fr auto auto;gap:.4em}
+.card .foto .bagel{color:var(--tinta);font-size:2.2em;text-align:center;line-height:1}
+.barcode{height:2.6em;background:repeating-linear-gradient(90deg,var(--tinta) 0 2px,transparent 2px 4px,var(--tinta) 4px 7px,transparent 7px 9px,var(--tinta) 9px 10px,transparent 10px 13px)}
+.card .datos{display:flex;flex-direction:column;justify-content:center;gap:.9em}
+.card h1{font:400 4.4em/.92 "Bagel Fat One";color:var(--vino);margin:0 0 .25em}
+.card .k{font:700 .95em "DM Sans";color:var(--vino)}.card .v{font:400 1.5em/1.2 "Courier Prime";text-transform:uppercase;color:var(--tinta)}
+/* lámina 2 */
+.s2{grid-template-columns:56% 44%}
+.s2 .izq{position:relative;background:var(--crema);display:grid;grid-template-columns:34% 1fr;padding:0 5% 0 0}
+.tira{background:#fffdf8;rotate:-4deg;margin:-6% 0 -6% 8%;padding:.6em;display:grid;gap:.6em;box-shadow:6px 0 18px -8px #0006}
+.s2 .txt{display:flex;flex-direction:column;justify-content:center;padding-left:9%;gap:1em}
+.s2 .txt h2{font:400 6em/.9 "Bagel Fat One";color:var(--vino);margin:0}
+.s2 .txt .script{color:var(--cere);font-size:3em;margin:-.5em 0 0 .3em}
+.s2 .txt p{font:400 1.05em/1.55 "Courier Prime";margin:0;color:var(--tinta)}
+.s2 .der{position:relative;display:grid;place-items:center;padding:4% 24% 4% 6%}
+.s2 .ticket{width:100%;font-size:.8em;padding:1.4em 1.2em}.s2 .ticket dl{gap:.55em}
+/* lámina 3 */
+.s3{background:var(--tinta);color:var(--crema);grid-template-columns:30% 34% 36%;padding:5% 4% 5% 0}
+.s3 .titulo{position:absolute;left:5%;top:6%;color:var(--rosa);font-size:6.2em;z-index:3}
+.s3 .titulo span{display:block;margin-left:.4em}
+.s3 .col2{display:flex;flex-direction:column;justify-content:flex-end;gap:1.3em;font:400 1em/1.5 "Courier Prime";text-transform:uppercase;padding:0 6% 4% 8%}
+.s3 .col2 b{color:var(--latte)}
+.s3 .ticket{align-self:center;margin-right:10%}
+/* trabajos */
+.work{grid-template-columns:47% 53%;grid-template-rows:minmax(0,1fr)}.work .der{min-height:0}.phones.many{height:100%}
+.work .izq{position:relative;background:var(--tinta);padding:5% 6% 7%;display:flex;flex-direction:column;gap:1.2em}
+.work .izq .script{color:var(--rosa);font-size:4.6em}
+.work .izq .script small{display:block;font-size:.55em;color:var(--latte);margin:.15em 0 0 .6em}
+.work .ticket{font-size:.78em;padding:1.4em 1.3em}.work .ticket dl{gap:.5em}
+.work .ticket .row{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap}
+.work .der{position:relative}
+/* marcas */
+.s5{background:var(--crema);grid-template-columns:1fr;align-content:center;padding:6% 7%}
+.s5 h2{font:400 5.2em/1 "Caveat Brush";color:var(--vino);rotate:-3deg;margin:0 0 .6em}
+.marcas{display:flex;flex-wrap:wrap;gap:1.1em 1.2em;max-width:78%}
+.marcas span{font:400 1.7em "Bagel Fat One";color:var(--vino);background:var(--rosa);padding:.35em .9em;border-radius:999px;border:3px solid var(--vino);box-shadow:0 0 0 5px var(--crema),0 0 0 7px var(--vino);rotate:var(--r)}
+.marcas span:nth-child(3n){background:var(--latte)}
+/* contacto */
+.s6{grid-template-columns:55% 45%}
+.s6{background:var(--latte)}.s6 .der{background:var(--latte) radial-gradient(circle,var(--vino) 0 2.6px,transparent 3.2px) 0 0/44px 44px}.s6 .izq{display:flex;flex-direction:column;justify-content:center;padding:0 7%;gap:.4em}
+.s6 h2{font:400 6.4em/1 "Bagel Fat One";color:var(--vino);margin:0}
+.s6 .script{color:var(--cere);font-size:3.6em;margin-left:.8em}
+.s6 .der{position:relative;display:grid;place-items:center;padding:6% 10% 6% 22%}.ph:has(img){background:none}
+.s6 a{color:inherit}
+.nota{font:400 14px/1.5 "DM Sans";color:light-dark(#5e0f2f,#fbcdeb);text-align:center;margin:0}
+/* celular: cada lámina en columna */
+@media (max-width:760px){
+ .slide{aspect-ratio:auto;grid-template-columns:1fr!important}.u{font-size:13px}
+ .card{width:92%;aspect-ratio:auto;display:flex;flex-direction:column;gap:22px;margin:40px 0 56px;padding:22px;rotate:0deg}.card .foto{aspect-ratio:auto!important;display:flex;flex-direction:column;gap:10px}.card .foto .ph{aspect-ratio:4/5;height:auto}.card .datos{gap:12px}.card .v{font-size:1.35em;overflow-wrap:anywhere}.card h1{font-size:3.2em}.card .foto{aspect-ratio:1}
+ .s2 .izq{grid-template-columns:1fr;padding:24px}.tira{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 36px;rotate:-2deg;height:auto;align-items:start}.tira .ph{aspect-ratio:3/4;height:auto}.s2 .txt{padding:0}.s2 .txt h2{font-size:4.4em}
+ .s3{padding:110px 20px 32px}.s3 .titulo{font-size:3.6em}.s3>.polaroid{position:relative!important;inset:auto!important;width:60%!important;height:auto!important;aspect-ratio:3/4;margin:10px auto 24px}.s3 .col2{padding:0 0 24px}.s3 .ticket{margin:0}
+ .work{grid-template-rows:auto}.phones.many{height:auto}
+ .work .izq{padding:28px 20px 40px}.phones.many .phone{flex-basis:44%}.work .izq .script{font-size:3.6em}.work .der{padding:40px 6px 56px}.phones{padding:0;gap:3%}.phone{flex-basis:31%}
+ .s5,.s6 .izq{padding:40px 22px}.marcas{max-width:none}.marcas span{font-size:1.25em}.s5 h2{font-size:3.4em}.s6 h2{font-size:3.6em}.s6 .script{font-size:2.6em}.s6 .der{padding:0 20px 48px}
+ .seal{width:7em}
+ .s1 .seal,.s2 .der .polaroid,.s2 .der .tape,.s6 .tape{display:none}
+ .s5 .seal{position:relative;right:auto!important;bottom:auto!important;margin:28px auto 0;display:block}
+ .s3{padding-top:32px!important}.s3 .titulo{position:static!important;margin:0 0 20px}.s3 .tape{display:none}
+ .s2 .der{padding:24px 18px}
+ .s6 .der{padding:0 20px 48px}.s6 .polaroid{display:none}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones" id="nav"><a href="#inicio">pau</a><a href="#sobre-mi">Sobre mí</a><a href="#servicios">Servicios</a></nav>
+<main id="m">
+
+<section class="slide s1 stripes u" id="inicio">
+  <div class="card">
+    <div class="foto">
+      <div class="ph"><img src="p/portada.jpg" alt="Pau con una taza de café" style="object-position:50% 25%"></div>
+      <p class="bagel">pau</p>
+      <div class="barcode"></div>
+    </div>
+    <div class="datos">
+      <h1>ugc portfolio</h1>
+      <div><div class="k">Nombre</div><div class="v">Paulina Núñez</div></div>
+      <div><div class="k">Redes</div><div class="v">@pauthecreative</div></div>
+      <div><div class="k">Base</div><div class="v">Cancún, México</div></div>
+    </div>
+    <svg class="spark" style="right:-1.4em;top:-1.4em;fill:var(--cere)" viewBox="0 0 100 100"><path d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/></svg>
+  </div>
+  <svg class="seal" style="left:4%;bottom:6%" viewBox="0 0 200 200" aria-label="Aprobado y recomendado por Pau the creative"><defs><path id="c" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><circle cx="100" cy="100" r="98" fill="#5e0f2f"/><circle cx="100" cy="100" r="58" fill="none" stroke="#fbcdeb" stroke-width="2"/><text fill="#fbcdeb" font-family="DM Sans" font-weight="700" font-size="15.5" textLength="482" lengthAdjust="spacing"><textPath href="#c" textLength="482" lengthAdjust="spacing">APROBADO Y RECOMENDADO ✶ POR PAU THE CREATIVE ✶</textPath></text><text x="100" y="128" text-anchor="middle" fill="#fbcdeb" font-family="Bagel Fat One" font-size="80">p</text></svg>
+  <div class="lace"></div>
+</section>
+
+<section class="slide s2 u" id="sobre-mi">
+  <div class="izq">
+    <div class="tira"><div class="ph"><img src="p/tira1.jpg" alt="Pau en Ele Cafe con matcha" style="object-position:50% 30%"></div><div class="ph"><img src="p/tira2.jpg" alt="Pau en Umami" style="object-position:60% 45%"></div><div class="ph"><img src="p/tira3.jpg" alt="Pau con un croissant de pistache" style="object-position:50% 40%"></div></div>
+    <div class="txt">
+      <h2>pau</h2>
+      <p class="script">the creative</p>
+      <p>Hola, soy Pau: creadora de contenido y estratega creativa en Cancún. Hago videos que se sienten como la recomendación de una amiga: naturales, antojables y con un hook que detiene el scroll.</p>
+      <p>Vengo del marketing (cofundé The Formulab), así que cada video lo pienso para que se vea orgánico y también venda.</p>
+    </div>
+    <div class="lace"></div>
+  </div>
+  <div class="der dots">
+    <div class="ticket">
+      <h3 style="text-align:center">Sobre mí</h3>
+      <dl>
+        <div><dt>Ubicación</dt><dd>Cancún, México</dd></div>
+        <div><dt>Idioma</dt><dd>Español</dd></div>
+        <div><dt>Nichos</dt><dd>Foodie · UGC · Lifestyle · Beauty</dd></div>
+        <div><dt>Tipo de creadora</dt><dd>Híbrida: idea, guion, grabación y edición</dd></div>
+        <div><dt>Estilo</dt><dd>Natural · Cercano · Antojable</dd></div>
+        <div><dt>Audiencia</dt><dd>Hombres y mujeres · 22–30 · México</dd></div>
+      </dl>
+    </div>
+    <div class="polaroid" style="right:3%;top:8%;width:20%;height:34%;rotate:6deg"><div class="ph"><img src="p/mil.jpg" alt="Pau celebrando mil seguidores" style="object-position:50% 40%"></div></div>
+    <div class="tape v" style="right:8%;top:5%;rotate:-8deg"></div>
+  </div>
+</section>
+
+<section class="slide s3 u" id="servicios">
+  <p class="script titulo">lo que podemos <span>crear juntos</span></p>
+  <div class="polaroid" style="left:-2%;bottom:6%;width:27%;height:54%;rotate:-5deg">
+    <button class="phone hero" aria-label="Reproducir video destacado: roles rellenos en Plaza Danae"><div class="screen"><video src="v/serie-danae.mp4" poster="v/serie-danae.jpg" playsinline loop preload="none"></video><span class="play"></span><span class="stat">146.9K views</span></div></button>
+  </div>
+  <div class="tape" style="left:16%;top:42%;rotate:12deg"></div>
+  <div></div>
+  <div class="col2">
+    <p style="margin:0"><b>Creadora híbrida</b><br>Trabajo cómoda con tu brief o propongo yo la idea, los hooks y el storytelling para que el video se sienta natural.</p>
+    <p style="margin:0"><b>Entrega</b><br>5 a 7 días hábiles desde que apruebas la idea</p>
+    <p style="margin:0"><b>Cambios</b><br>2 rondas incluidas</p>
+  </div>
+  <div class="ticket">
+    <h3>Servicios</h3>
+    <ol>
+      <li><span>01·</span> Video UGC</li><li><span>02·</span> Hablado a cámara</li><li><span>03·</span> Voz en off</li>
+      <li><span>04·</span> B-roll antojable</li><li><span>05·</span> Demo de producto</li><li><span>06·</span> Lifestyle / día en mi vida</li>
+    </ol>
+    <div class="hr" style="margin-top:.9em"><b>Extras creativos</b>
+      <ol style="margin-top:.4em"><li>· Idea creativa y concepto</li><li>· Hooks y ángulos</li><li>· Guion completo</li><li>· Raw footage</li><li>· Derechos de pauta por periodo</li></ol>
+    </div>
+  </div>
+  <svg class="spark" style="right:2.5%;top:6%" viewBox="0 0 100 100"><path d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/></svg>
+</section>
+
+<div id="works"></div>
+
+<section class="slide s5 u" id="marcas">
+  <h2>marcas con las que he creado</h2>
+  <div class="marcas" id="marcas-l"></div>
+  <svg class="seal" style="right:6%;bottom:10%;width:11em" viewBox="0 0 200 200" aria-hidden="true"><use href="#c" fill="none"/><circle cx="100" cy="100" r="98" fill="#5e0f2f"/><circle cx="100" cy="100" r="58" fill="none" stroke="#dde8a6" stroke-width="2"/><text fill="#dde8a6" font-family="DM Sans" font-weight="700" font-size="15.5" textLength="482" lengthAdjust="spacing"><textPath href="#c" textLength="482" lengthAdjust="spacing">APROBADO Y RECOMENDADO ✶ POR PAU THE CREATIVE ✶</textPath></text><text x="100" y="128" text-anchor="middle" fill="#dde8a6" font-family="Bagel Fat One" font-size="80">p</text></svg>
+  <div class="lace" style="background-image:radial-gradient(circle at 50% 0,transparent 7px,var(--rosa) 7.5px)"></div>
+</section>
+
+<section class="slide s6 u" id="contacto">
+  <div class="izq">
+    <h2>¿creamos algo juntos?</h2>
+    <p class="script">mándame tu brief</p>
+  </div>
+  <div class="der">
+    <div class="polaroid cp1" style="left:1%;top:7%;width:24%;height:46%;rotate:-7deg"><div class="ph"><img src="p/workshop.jpg" alt="Pau en un Creators Workshop" style="object-position:50% 40%"></div></div>
+    <div class="polaroid cp2" style="left:4%;bottom:6%;width:22%;height:42%;rotate:5deg"><div class="ph"><img src="p/nodo.jpg" alt="Pau en Nodo Brgrs" style="object-position:60% 40%"></div></div>
+    <div class="tape v" style="left:2%;top:5%;rotate:-14deg"></div>
+    <div class="ticket" style="width:100%">
+      <h3>Contacto</h3>
+      <dl>
+        <div><dt>Instagram</dt><dd><a href="https://instagram.com/pauthecreative">@pauthecreative</a></dd></div>
+        <div><dt>TikTok</dt><dd><a href="https://www.tiktok.com/@pauthecreative_">@pauthecreative_</a></dd></div>
+        <div><dt>Correo</dt><dd id="correo"><a href="mailto:paununez.digital@gmail.com" style="text-transform:none;overflow-wrap:anywhere">paununez.digital@gmail.com</a></dd></div>
+        <div><dt>Tarifas</dt><dd>Te mando cotización según el paquete</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="lace"></div>
+</section>
+
+<p class="nota">Toca cualquier teléfono para ver el video con sonido.</p>
+</main>
+
+<script>
+{
+const V=(id,b,f,st)=>({src:`v/${id}.mp4`,poster:`v/${id}.jpg`,b,f,st});
+const ROL="Concepto · hook · guion · grabación · edición";
+const CATS=[
+ {id:"food",t:"food & restaurantes",sub:"antojo en 3 segundos",bg:"dots",
+  h:"Restaurantes en Cancún",meta:"Que la gente quiera ir esta semana",concepto:"Hook visual del platillo + reseña como de amiga",forms:"Reseña hablada · B-roll antojable · Date / plan en pareja",
+  v:[V("food-mardivino","Mar Di Vino","Reseña con B-roll"),V("food-omakkami","Omakkami","Omakase en pareja"),V("food-pizza","La Familia Corleone","Reseña de date"),V("food-burger","Nodo Brgrs","Reseña con precios"),V("food-casero","El Comal de Robertina","Hook: guarda esto"),V("food-chilaquiles","Desayunos en la Nader","Reseña con precios")]},
+ {id:"matcha",t:"matcha & café",sub:"mi ritual favorito",bg:"dots g",
+  h:"Cafeterías, matcha y postres",meta:"Presentar bebidas y que se antojen",concepto:"El ritual del matcha, estético y real",forms:"B-roll estético · Probando el menú · Reseña hablada",res:"Roles rellenos: 146.9K views en TikTok · 7,567 likes · 2,500 compartidos · 2,036 guardados",
+  v:[V("serie-danae","Roles rellenos · Plaza Danae","Reseña hablada","146.9K views"),V("matcha-broll","Matcha","B-roll estético"),V("matcha-pecano","Pécano","Reseña de postres"),V("matcha-alynea","Alynea","Reseña hablada")]},
+ {id:"serie",t:"serie matcha",sub:"30 cafeterías en Cancún",bg:"dots",
+  h:"Probando 30 cafeterías de matcha en Cancún",meta:"Formato de serie que la gente sigue capítulo a capítulo",concepto:"Una cafetería por episodio, veredicto honesto de amiga",forms:"Serie episódica · Reseña hablada · Hook con número de episodio",res:"Umami 5/30: 84.7K views en TikTok · 1,198 compartidos · 1,074 guardados. Kinu: 31.9K views · Pet spa: 22.9K views",
+  v:[V("serie-umami","Umami · 1/30","Episodio 1"),V("serie-kinu","Kinu · 2/30","Episodio 2","31.9K views"),V("serie-sunright","Sunright Tea Studio · 3/30","Episodio 3"),V("matcha-petcafe","Pet spa & café · 4/30","Episodio 4","22.9K views"),V("matcha-umami","Umami · 5/30","Episodio 5","84.7K views"),V("matcha-ele","Ele Cafe · 6/30","Episodio 6")]},
+ {id:"bebidas",t:"bebidas & experiencias",sub:"para brindar",bg:"dots g",
+  h:"Destilados, bares y planes",meta:"Mostrar el producto en un momento real",concepto:"El mejor hack para tu plan en casa / un día en el mar",forms:"Storytelling con hook · Experiencia en primera persona",res:"Photo Booth: 26.5K views en Instagram · 961 compartidos · 521 guardados",
+  v:[V("bebidas-mezcal","Mezcal Cancún","Hack con storytelling"),V("exp-yate","Xcaret Xailing","Experiencia"),V("bebidas-photobooth","Photo Booth Speakeasy","Experiencia","26.5K views")]},
+ {id:"lifestyle",t:"lifestyle & beauty",sub:"un día conmigo",bg:"stripes",
+  h:"Servicios y beauty",meta:"Integrar la marca a mi día a día",concepto:"Recomendación de amiga con hook de urgencia",forms:"Reseña de servicio · Life hack",
+  v:[V("beauty-lemonade","Lemonade Beauty Bar","Reseña de servicio"),V("life-autolavado","H2GO","Life hack")]}
+];
+const MARCAS=["Xcaret Xailing","Ele Cafe","Omakkami","Yamamoto","Umami","Nodo Brgrs","Mezcal Cancún","H2GO","Mar Di Vino","La Familia Corleone","El Comal de Robertina","Lemonade Beauty Bar","Masa Azul","Pécano"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const phone=(x,i)=>`<button class="phone" aria-label="Reproducir video: ${esc(x.b)}, ${esc(x.f)}"><div class="screen"><video src="${esc(x.src)}" poster="${esc(x.poster)}" playsinline loop preload="none"></video><span class="play"></span>${x.st?`<span class="stat">${esc(x.st)}</span>`:""}</div><span class="pill fmt">${esc(x.b)}</span><span class="fcap">${esc(x.f)}</span></button>`;
+document.getElementById("works").outerHTML=CATS.map((c,n)=>`
+<section class="slide work u" id="${c.id}">
+ <div class="izq">
+  <p class="script">${esc(c.t)}<small>${esc(c.sub)}</small></p>
+  <div class="ticket">
+   <h3>${esc(c.h)}</h3>
+   <dl>
+    <div><dt>Marcas</dt><dd>${c.v.map(x=>esc(x.b)).join(" · ")}</dd></div>
+    <div><dt>Objetivo</dt><dd>${esc(c.meta)}</dd></div>
+    <div><dt>Concepto</dt><dd>“${esc(c.concepto)}”</dd></div>
+    <div><dt>Formatos</dt><dd>${esc(c.forms)}</dd></div>
+    <div><dt>Mi rol</dt><dd>${ROL}</dd></div>
+    ${c.res?`<div class="res"><dt>Resultados</dt><dd>${esc(c.res)}</dd></div>`:""}
+   </dl>
+  </div>
+  <div class="lace"></div>
+ </div>
+ <div class="der ${c.bg}"><div class="phones${c.v.length>3?" many":""}">${c.v.map(phone).join("")}</div>${c.v.length>3?`<div class="arrows"><button class="ar" data-d="-1" aria-label="Videos anteriores">‹</button><button class="ar" data-d="1" aria-label="Más videos">›</button></div>`:""}
+  <div class="tape${n%2?"":" v"}" style="right:6%;top:4%;rotate:${n%2?-10:9}deg"></div></div>
+</section>`).join("");
+document.getElementById("marcas-l").innerHTML=MARCAS.map((m,i)=>`<span style="--r:${[-3,2,-1,4,-2,3,-4,1,2,-3][i%10]}deg">${esc(m)}</span>`).join("");
+document.getElementById("nav").insertAdjacentHTML("beforeend",CATS.map(c=>`<a href="#${c.id}">${esc(c.t)}</a>`).join("")+`<a href="#marcas">Marcas</a><a href="#contacto">Contacto</a>`);
+document.querySelectorAll(".ar").forEach(b=>b.addEventListener("click",()=>{const r=b.closest(".der").querySelector(".phones");r.scrollBy({left:+b.dataset.d*r.clientWidth*.66,behavior:"smooth"})}));
+/* videos: tocar = play con sonido; se pausan al salir de pantalla */
+const vids=[...document.querySelectorAll(".phone")];
+vids.forEach(p=>p.addEventListener("click",()=>{
+  const v=p.querySelector("video");if(!v)return;
+  if(v.paused){vids.forEach(o=>{const w=o.querySelector("video");if(w&&w!==v){w.pause();o.classList.remove("on")}});v.muted=false;v.play().then(()=>p.classList.add("on")).catch(()=>{})}
+  else{v.pause();p.classList.remove("on")}
+}));
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting){const v=e.target.querySelector("video");if(v&&!v.paused){v.pause();e.target.classList.remove("on")}}}),{threshold:.2});vids.forEach(p=>io.observe(p))}
+}
+</script>
+</body>
+</html>
